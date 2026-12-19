@@ -18,6 +18,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.aifoodtracker.android.data.TokenStore
 import kotlin.math.roundToInt
 
 @Composable
@@ -51,7 +53,16 @@ fun HistoryScreen(vm: HistoryViewModel = viewModel()) {
             .padding(horizontal = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        item { Text("Today", style = MaterialTheme.typography.headlineMedium) }
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Today", style = MaterialTheme.typography.headlineMedium)
+                TextButton(onClick = { TokenStore.token = null }) { Text("Log out") }
+            }
+        }
 
         item {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
