@@ -12,14 +12,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.aifoodtracker.android.data.TokenStore
 
-@Composable
-fun AppRoot() {
-    var loggedIn by remember { mutableStateOf(TokenStore.token != null) }
 
-    if (loggedIn) {
-        MainTabs()
-    } else {
-        LoginScreen(onLoggedIn = { loggedIn = true })
+    @Composable
+    fun AppRoot() {
+        if (TokenStore.token == null) {
+            LoginScreen(onLoggedIn = { })   // keep whatever arguments yours already has
+        } else {
+            MainTabs()
+        }
     }
-}
+
 
