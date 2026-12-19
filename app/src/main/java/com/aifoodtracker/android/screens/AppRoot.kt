@@ -17,7 +17,7 @@ fun AppRoot() {
     var loggedIn by remember { mutableStateOf(TokenStore.token != null) }
 
     if (loggedIn) {
-        HomeScreen()
+        MainTabs()
     } else {
         LoginScreen(onLoggedIn = { loggedIn = true })
     }
