@@ -32,7 +32,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.math.roundToInt
 
 @Composable
-fun HomeScreen(vm: ScanViewModel = viewModel()) {
+fun HomeScreen(onOpenCamera: () -> Unit, vm: ScanViewModel = viewModel()) {
     val picker = rememberLauncherForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) { uri -> if (uri != null) vm.scan(uri) }
@@ -51,6 +51,12 @@ fun HomeScreen(vm: ScanViewModel = viewModel()) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("PlateSense", style = MaterialTheme.typography.headlineMedium)
+
+        Button(
+            onClick = onOpenCamera,
+            enabled = !vm.loading,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Take a photo") }
 
         Button(
             onClick = {

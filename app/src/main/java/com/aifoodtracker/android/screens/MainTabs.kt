@@ -13,34 +13,52 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun MainTabs() {
     var tab by remember { mutableIntStateOf(0) }
+    var showCamera by remember { mutableStateOf(false) }
+    val scanVm: ScanViewModel = viewModel()
 
-    Scaffold(
-        bottomBar = {
-            NavigationBar {
-                NavigationBarItem(
-                    selected = tab == 0,
-                    onClick = { tab = 0 },
-                    icon = { Icon(Icons.Default.Add, contentDescription = "Scan") },
-                    label = { Text("Scan") }
-                )
-                NavigationBarItem(
-                    selected = tab == 1,
-                    onClick = { tab = 1 },
-                    icon = { Icon(Icons.Default.Home, contentDescription = "Today") },
-                    label = { Text("Today") }
-                )
+    if (showCamera) {
+        CameraScreen(
+            onPhoto = { uri ->
+                scanVm.scan(uri)
+                showCamera = false
+            },
+            onClose = { showCamera = false }
+        )
+    } else {
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    NavigationBarItem(
+                        selected = tab == 0,
+                        onClick = { tab = 0 },
+                        icon = { Icon(Icons.Default.Add, contentDescription = "Scan") },
+                        label = { Text("Scan") }
+                    )
+                    NavigationBarItem(
+                        selected = tab == 1,
+                        onClick = { tab = 1 },
+                        icon = { Icon(Icons.Default.Home, contentDescription = "Today") },
+                        label = { Text("Today") }
+                    )
+                }
             }
-        }
-    ) { padding ->
-        Box(Modifier.padding(padding)) {
-            if (tab == 0) HomeScreen() else HistoryScreen()
+        ) { padding ->
+            Box(Modifier.padding(padding)) {
+                if (tab == 0) {
+                    HomeScreen(onOpenCamera = { showCamera = true }, vm = scanVm)
+                } else {
+                    HistoryScreen()
+                }
+            }
         }
     }
 }
