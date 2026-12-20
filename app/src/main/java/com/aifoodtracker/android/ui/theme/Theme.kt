@@ -1,58 +1,87 @@
 package com.aifoodtracker.android.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
+import androidx.compose.ui.unit.dp
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = Yellow,
+    onPrimary = Ink,
+    primaryContainer = YellowTint,
+    onPrimaryContainer = Ink,
+    secondary = PureBlack,
+    onSecondary = Paper,
+    secondaryContainer = CardGrayHigh,
+    onSecondaryContainer = Ink,
+    tertiary = Maroon,
+    onTertiary = Paper,
+    background = Paper,
+    onBackground = Ink,
+    surface = Paper,
+    onSurface = Ink,
+    surfaceVariant = CardGray,
+    onSurfaceVariant = InkSoft,
+    surfaceContainerLowest = Paper,
+    surfaceContainerLow = CardGray,
+    surfaceContainer = CardGray,
+    surfaceContainerHigh = CardGrayHigh,
+    surfaceContainerHighest = CardGrayHigh,
+    outline = InkSoft,
+    outlineVariant = LineLight,
+    error = ErrorLight,
+    onError = Paper,
+)
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val DarkColorScheme = darkColorScheme(
+    primary = Yellow,
+    onPrimary = Ink,
+    primaryContainer = YellowDeep,
+    onPrimaryContainer = YellowTint,
+    secondary = Paper,
+    onSecondary = PureBlack,
+    secondaryContainer = NightCardHigh,
+    onSecondaryContainer = NightText,
+    tertiary = MaroonSoft,
+    onTertiary = Ink,
+    background = NightBg,
+    onBackground = NightText,
+    surface = NightBg,
+    onSurface = NightText,
+    surfaceVariant = NightCard,
+    onSurfaceVariant = NightTextSoft,
+    surfaceContainerLowest = NightBg,
+    surfaceContainerLow = NightCard,
+    surfaceContainer = NightCard,
+    surfaceContainerHigh = NightCardHigh,
+    surfaceContainerHighest = NightCardHigh,
+    outline = NightTextSoft,
+    outlineVariant = NightLine,
+    error = ErrorDark,
+    onError = Ink,
+)
+
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(28.dp),
+    extraLarge = RoundedCornerShape(36.dp),
 )
 
 @Composable
 fun AIFoodTrackerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
         typography = Typography,
+        shapes = AppShapes,
         content = content
     )
 }
