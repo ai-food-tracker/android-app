@@ -18,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.material.icons.filled.DateRange
 
 @Composable
 fun MainTabs() {
@@ -49,14 +50,20 @@ fun MainTabs() {
                         icon = { Icon(Icons.Default.Home, contentDescription = "Today") },
                         label = { Text("Today") }
                     )
+                    NavigationBarItem(
+                        selected = tab == 2,
+                        onClick = { tab = 2 },
+                        icon = { Icon(Icons.Default.DateRange, contentDescription = "Trends") },
+                        label = { Text("Trends") }
+                    )
                 }
             }
         ) { padding ->
             Box(Modifier.padding(padding)) {
-                if (tab == 0) {
-                    HomeScreen(onOpenCamera = { showCamera = true }, vm = scanVm)
-                } else {
-                    HistoryScreen()
+                when (tab) {
+                    0 -> HomeScreen(onOpenCamera = { showCamera = true }, vm = scanVm)
+                    1 -> HistoryScreen()
+                    else -> TrendsScreen()
                 }
             }
         }
