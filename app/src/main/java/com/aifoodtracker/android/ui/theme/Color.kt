@@ -21,6 +21,7 @@ val LineLight = Color(0xFFD9DAD6)
 val PureBlack = Color(0xFF000000)
 
 val NightBg = PureBlack
+val NightDialog = Color(0xFF080808)
 val NightCard = Color(0xFF111111)
 val NightCardHigh = Color(0xFF1C1C1C)
 val NightText = Color(0xFFF2F2EF)

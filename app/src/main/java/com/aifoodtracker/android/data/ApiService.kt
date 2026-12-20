@@ -2,10 +2,13 @@ package com.aifoodtracker.android.data
 
 import okhttp3.MultipartBody
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Part
+import retrofit2.http.Path
 
 interface ApiService {
 
@@ -24,4 +27,10 @@ interface ApiService {
 
     @GET("api/meals")
     suspend fun meals(): List<Meal>
+
+    @PUT("api/meals/{id}")
+    suspend fun updateMeal(@Path("id") id: Long, @Body req: UpdateMealRequest): Meal
+
+    @DELETE("api/meals/{id}")
+    suspend fun deleteMeal(@Path("id") id: Long)
 }

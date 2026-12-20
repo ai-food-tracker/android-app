@@ -19,6 +19,7 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.HttpException
 import java.io.IOException
+import com.aifoodtracker.android.data.MealType
 
 class ScanViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -62,12 +63,12 @@ class ScanViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun logMeal(dishKey: String, portion: Double) {
+    fun logMeal(dishKey: String, portion: Double, mealType: MealType = MealType.now()) {
         viewModelScope.launch {
             loading = true
             error = null
             try {
-                val meal = ApiClient.api.logMeal(LogMealRequest(dishKey, portion))
+                val meal = ApiClient.api.logMeal(LogMealRequest(dishKey, portion, mealType.name))
                 message = "Logged ${meal.displayName}: ${meal.calories} kcal"
                 result = null
             } catch (e: HttpException) {
@@ -79,5 +80,9 @@ class ScanViewModel(app: Application) : AndroidViewModel(app) {
                 loading = false
             }
         }
+    }
+    /** Called once the message has been shown, so it never shows again by mistake. */
+    fun clearMessage() {
+        message = null
     }
 }

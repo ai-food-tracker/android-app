@@ -8,6 +8,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +41,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.aifoodtracker.android.ui.theme.Ink
 import com.aifoodtracker.android.ui.theme.PureBlack
 import com.aifoodtracker.android.ui.theme.Yellow
+import kotlinx.coroutines.delay
 
 private data class TabItem(val icon: ImageVector, val label: String)
 
@@ -54,6 +57,26 @@ fun MainTabs() {
     var showCamera by remember { mutableStateOf(false) }
     val scanVm: ScanViewModel = viewModel()
 
+    // "Logged ..." popup: show each new message once, then clear it
+    var toastId by remember { mutableIntStateOf(0) }
+    var toastText by remember { mutableStateOf("") }
+    var toastVisible by remember { mutableStateOf(false) }
+
+    LaunchedEffect(scanVm.message) {
+        scanVm.message?.let {
+            toastText = it
+            toastId++
+            scanVm.clearMessage()
+        }
+    }
+    LaunchedEffect(toastId) {
+        if (toastId > 0) {
+            toastVisible = true
+            delay(1500)
+            toastVisible = false
+        }
+    }
+
     if (showCamera) {
         CameraScreen(
             onPhoto = { uri ->
@@ -63,16 +86,28 @@ fun MainTabs() {
             onClose = { showCamera = false }
         )
     } else {
-        Scaffold(
-            bottomBar = { BottomBar(selected = tab, onSelect = { tab = it }) }
-        ) { padding ->
-            Box(Modifier.padding(padding)) {
-                when (tab) {
-                    0 -> HomeScreen(onOpenCamera = { showCamera = true }, vm = scanVm)
-                    1 -> HistoryScreen()
-                    else -> TrendsScreen()
+        Box(Modifier.fillMaxSize()) {
+            Scaffold(
+                bottomBar = { BottomBar(selected = tab, onSelect = { tab = it }) }
+            ) { padding ->
+                Box(Modifier.padding(padding)) {
+                    when (tab) {
+                        0 -> HomeScreen(
+                            onOpenCamera = { showCamera = true },
+                            onOpenToday = { tab = 1 },
+                            vm = scanVm
+                        )
+                        1 -> HistoryScreen()
+                        else -> TrendsScreen()
+                    }
                 }
             }
+
+            LogToast(
+                text = toastText,
+                visible = toastVisible,
+                modifier = Modifier.align(Alignment.Center)
+            )
         }
     }
 }

@@ -179,6 +179,7 @@ fun TrendsScreen(vm: TrendsViewModel = viewModel()) {
             StatTile("Best day", "%.0f".format(best), metric.unit, Modifier.weight(1f))
             StatTile("Total", "%.0f".format(total), metric.unit, Modifier.weight(1f))
             StatTile("Logged", "${loggedDays.size}", "of $days days", Modifier.weight(1f))
+            WeeklySummaryCard(remember(vm.meals) { computeWeeklySummary(vm.meals) })
         }
     }
 }
